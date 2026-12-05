@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tornado Magnitude and Cost</title>
+<meta name="description" content="DS4200 Group 20: where and when U.S. tornadoes strike, how strength drives damage and casualties, and what to expect in 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">DS4200 · Group 20 · NOAA Storm Events, 2015–2025</p>
+    <h1>Evaluating the Magnitude and Financial Impacts of Tornadoes</h1>
+    <p class="sub">A visual story in six figures, from where and when tornadoes strike to which ones cost the most and what 2026 may bring.</p>
+    <div class="stats" aria-label="Headline numbers for 2015 to 2025">
+      <div class="stat"><b>16,470</b><span>tornado records analysed</span></div>
+      <div class="stat"><b>$13.4B</b><span>recorded property and crop damage</span></div>
+      <div class="stat"><b>6,900</b><span>injuries and deaths</span></div>
+      <div class="stat"><b>2.4% → 61%</b><span>EF3+ share of tornadoes → share of damage</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <ul>
+      <li><a href="#intro">Introduction</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#where-when">Where and when</a></li>
+      <li><a href="#severity">Severity</a></li>
+      <li><a href="#cost">Cost</a></li>
+      <li><a href="#outlook">2026 outlook</a></li>
+      <li><a href="#conclusion">Conclusion</a></li>
+      <li><a href="#references">References</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ INTRODUCTION ============ -->
+<section class="block" id="intro">
+  <div class="wrap">
+    <p class="eyebrow">Introduction</p>
+    <h2>Why study tornadoes?</h2>
+    <div class="prose">
+      <p class="lede">Between 2015 and 2025, the National Weather Service recorded 16,470 tornadoes in the 50 states and Washington, D.C. Together they caused about $13.4 billion in property and crop damage and 6,900 injuries and deaths. Those totals are large, but they hide a sharp imbalance: most tornadoes do little harm, and a small number do most of it.</p>
+      <p>That imbalance is the reason for this project. Counting tornadoes is the easiest way to describe a season, yet counts say little about who is hurt or what is lost. Communities, insurers and emergency planners need to know <em>where</em> and <em>when</em> tornadoes concentrate, and also <em>which kinds</em> deserve the most preparation.</p>
+      <p>We use public storm records to answer four questions, one per section of this page:</p>
+    </div>
+    <ol class="questions">
+      <li><strong>Where and when do tornadoes strike?</strong> Figures 1 and 2 map county-level activity and show the calendar of tornado season.</li>
+      <li><strong>Is a tornado's frequency a good guide to its harm?</strong> Figure 3 compares each Enhanced Fujita (EF) rating's share of tornadoes, damage and casualties.</li>
+      <li><strong>Which events drive the cost, and does damage measure human harm?</strong> Figures 4 and 5 are interactive views of the costliest events.</li>
+      <li><strong>What should planners expect in 2026?</strong> Figure 6 projects counts and damage with honest uncertainty.</li>
+    </ol>
+
+    <div class="claims">
+      <div class="claim">
+        <h3>Takeaway 1: place and season set the risk</h3>
+        <p>Activity concentrates in the central and southeastern states, and about half of all tornadoes arrive in April, May and June.</p>
+      </div>
+      <div class="claim">
+        <h3>Takeaway 2: severity sets the harm</h3>
+        <p>Violent (EF3+) tornadoes are rare, yet they account for most damage and most casualties. Frequency is a poor measure of risk.</p>
+      </div>
+    </div>
+
+    <ol class="route" aria-label="Figure route">
+      <li><a href="#v1"><small>Figure 1</small><strong>Where</strong><span>County density map</span></a></li>
+      <li><a href="#v2"><small>Figure 2</small><strong>When</strong><span>Year by month heatmap</span></a></li>
+      <li><a href="#v3"><small>Figure 3</small><strong>How strong</strong><span>Frequency versus impact</span></a></li>
+      <li><a href="#v4"><small>Figure 4</small><strong>What it costs</strong><span>Interactive damage map</span></a></li>
+      <li><a href="#v5"><small>Figure 5</small><strong>Cost versus harm</strong><span>Interactive scatter</span></a></li>
+      <li><a href="#v6"><small>Figure 6</small><strong>What next</strong><span>2026 outlook</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ DATA ============ -->
+<section class="block" id="data">
+  <div class="wrap">
+    <p class="eyebrow">Data</p>
+    <h2>What the records contain</h2>
+    <div class="prose">
+      <p>Our main source is the <a href="https://www.ncei.noaa.gov/stormevents/">NOAA National Centers for Environmental Information (NCEI) Storm Events Database</a>, which logs each tornado with its time, place, EF rating, path size and the damage, injuries and deaths attributed to it. We joined it to the U.S. Census Bureau's <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">TIGER/Line county boundaries</a> so that tornadoes can be drawn on a county map and counted per square mile.</p>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><b>16,489 → 16,470</b><span>rows, before and after cleaning</span></div>
+      <div class="fact"><b>51 → 27</b><span>columns, raw versus cleaned and engineered</span></div>
+      <div class="fact"><b>2015–2025</b><span>eleven full years of tornado events</span></div>
+      <div class="fact"><b>50 states + D.C.</b><span>Puerto Rico and the Virgin Islands removed</span></div>
+    </div>
+
+    <h3 style="font-size:22px;margin-bottom:6px">The 27 attributes, grouped</h3>
+    <p class="measure" style="color:var(--ink-soft)">The data mixes categorical fields (state, EF rating, season), numeric measures (damage, path length and width, casualties) and geographic coordinates. Several fields are related by design, for example <code>total_damage</code> is the sum of <code>property_damage</code> and <code>crop_damage</code>. We kept both parts for transparency.</p>
+
+    <div class="attrs">
+      <div class="attr-group">
+        <h3>Time</h3>
+        <p>When the tornado began and how long it lasted.</p>
+        <ul class="chips">
+          <li>date</li><li>year</li><li>month</li>
+          <li class="derived">month_num</li><li class="derived">season</li><li class="derived">duration_min</li>
+        </ul>
+      </div>
+      <div class="attr-group">
+        <h3>Place</h3>
+        <p>State, county and the start and end of the path.</p>
+        <ul class="chips">
+          <li>state</li><li class="derived">county_fips</li>
+          <li>begin_lat</li><li>begin_lon</li><li>end_lat</li><li>end_lon</li>
+        </ul>
+      </div>
+      <div class="attr-group">
+        <h3>Tornado characteristics</h3>
+        <p>Strength on the EF scale and the size of the damage path.</p>
+        <ul class="chips">
+          <li>ef</li><li>length_mi</li><li>width_yd</li>
+          <li class="derived">ef_num</li><li class="derived">ef3_plus</li><li class="derived">path_area_sq_mi</li>
+        </ul>
+      </div>
+      <div class="attr-group">
+        <h3>Impact</h3>
+        <p>Dollars and people affected.</p>
+        <ul class="chips">
+          <li>property_damage</li><li>crop_damage</li><li>injuries</li><li>deaths</li>
+          <li class="derived">total_damage</li><li class="derived">casualties</li><li class="derived">has_casualty</li>
+        </ul>
+      </div>
+      <div class="attr-group">
+        <h3>Record identity</h3>
+        <p>Identifier and reporting source.</p>
+        <ul class="chips"><li>event_id</li><li>source</li></ul>
+      </div>
+    </div>
+    <p class="legend-line"><span><i class="swatch"></i>Column from the source data</span><span><i class="swatch derived"></i>Column we created</span></p>
+
+    <div class="two-col" style="margin-top:32px">
+      <div>
+        <h3>How we cleaned it</h3>
+        <ul>
+          <li>Kept rows with event type <em>Tornado</em> from 2015 to 2025. Dropping rows with no start coordinates, and those in Puerto Rico and the Virgin Islands (they are not on the map), left 16,470 of the 16,489 records.</li>
+          <li>Converted damage text such as <code>2.00M</code> or <code>1.60B</code> into dollars.</li>
+          <li>Combined direct and indirect injuries and deaths into one <code>casualties</code> count, and property plus crop damage into <code>total_damage</code>.</li>
+          <li>Built a five-digit county code from the state and county codes so each tornado joins to a county shape.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Why it fits, and what is missing</h3>
+        <ul>
+          <li>It covers every state with one consistent method, and it records both strength and consequences, which is what our questions need.</li>
+          <li>It has no population or building counts, so it shows harm but cannot separate hazard from exposure.</li>
+          <li>Damage is not adjusted for inflation, and each row is one county segment, so one long-track tornado can appear more than once.</li>
+          <li>About 10% of tornadoes are unrated (EFU) and are kept visible as a grey category.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHERE AND WHEN ============ -->
+<section class="block" id="where-when">
+  <div class="wrap">
+    <p class="eyebrow">Part 1 · Overview</p>
+    <h2>Where and when tornadoes strike</h2>
+    <p class="transition">We start with the widest view: the whole country over eleven years. These two static figures set the stage. Hover over any county or cell for exact values.</p>
+
+    <figure class="fig" id="v1">
+      <div class="fig-head">
+        <div class="tag-row"><span class="fig-no">Figure 1</span><span class="tag static">Static</span></div>
+        <h3>Tornado density by county</h3>
+        <p>Each county is colored by the number of tornadoes recorded from 2015 to 2025 per 1,000 square miles of land.</p>
+      </div>
+      <div class="card"><div class="chart" data-src="figures/v1.json" data-label="Map of U.S. counties colored by tornadoes per 1,000 square miles, 2015 to 2025"></div></div>
+      <p class="card-hint">The chart is wider than your screen. Scroll sideways inside the box to see all of it.</p>
+      <div class="takeaway">
+        <h4>Takeaway</h4>
+        <p>Tornado activity is concentrated, not spread evenly. The densest counties sit across the southern and central Plains and the Southeast, while the mountain West and much of the Northeast are comparatively quiet. By raw count, Texas (1,502), Mississippi (1,097), Oklahoma (1,077), Illinois (958), Alabama (896), Iowa (831) and Kansas (734) lead the country.</p>
+      </div>
+      <div class="notes">
+        <div class="note">
+          <h4>How to read it</h4>
+          <ul>
+            <li><strong>Color</strong> (light to dark orange-red) shows tornadoes per 1,000 sq mi. A square-root scale keeps rural extremes from washing out the rest.</li>
+            <li>Dividing by area stops large western counties from looking misleading.</li>
+            <li>Thin grey lines mark state borders.</li>
+          </ul>
+        </div>
+        <div class="note how">
+          <h4>How to use it</h4>
+          <p>This figure is static. Hover over a county to see its name, its total count and its density.</p>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="fig" id="v2">
+      <div class="fig-head">
+        <div class="tag-row"><span class="fig-no">Figure 2</span><span class="tag static">Static</span></div>
+        <h3>The tornado calendar</h3>
+        <p>The map shows where. This heatmap shows when: one cell for every year and month, colored by the number of tornadoes.</p>
+      </div>
+      <div class="card"><div class="chart" data-src="figures/v2.json" data-label="Heatmap of tornado counts by year and month, 2015 to 2025"></div></div>
+      <p class="card-hint">The chart is wider than your screen. Scroll sideways inside the box to see all of it.</p>
+      <div class="takeaway">
+        <h4>Takeaway</h4>
+        <p>Tornado season peaks from April to June, which together hold half of all records (8,211 of 16,470). May is the busiest month overall (3,605). A few extreme months stand out: May 2024 had 654 tornadoes and May 2019 had 587. Annual totals hide this clustering, because a single May supplied about a third of the whole year in both 2019 and 2024.</p>
+      </div>
+      <div class="notes">
+        <div class="note">
+          <h4>How to read it</h4>
+          <ul>
+            <li><strong>Color</strong> (light to dark orange-red) shows the monthly count, and the number is printed in each cell for exact reading.</li>
+            <li>Text turns white on dark cells so it stays legible.</li>
+            <li>Rows are years, columns are months in calendar order.</li>
+          </ul>
+        </div>
+        <div class="note how">
+          <h4>How to use it</h4>
+          <p>This figure is static. Hover over a cell to see the year, month and count.</p>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ SEVERITY ============ -->
+<section class="block" id="severity">
+  <div class="wrap">
+    <p class="eyebrow">Part 2 · Strength</p>
+    <h2>Frequency is not risk</h2>
+    <p class="transition">Figures 1 and 2 count tornadoes. Counting treats a weak tornado and a violent one as equal, so next we ask how much each strength class contributes to damage and casualties.</p>
+
+    <figure class="fig" id="v3">
+      <div class="fig-head">
+        <div class="tag-row"><span class="fig-no">Figure 3</span><span class="tag static">Static</span></div>
+        <h3>Share of tornadoes, damage and casualties by EF rating</h3>
+        <p>For each rating on the Enhanced Fujita scale, three bars show the share of all tornadoes, all damage and all casualties.</p>
+      </div>
+      <div class="card"><div class="chart" data-src="figures/v3.json" data-label="Grouped bar chart of the share of tornadoes, damage and casualties for each EF rating"></div></div>
+      <p class="card-hint">The chart is wider than your screen. Scroll sideways inside the box to see all of it.</p>
+      <div class="takeaway">
+        <h4>Takeaway</h4>
+        <p>Violent tornadoes (EF3 and above) are 2.4% of events but 60.9% of damage and 67.1% of casualties. Weak tornadoes (EF0 and EF1) are 78.6% of events but only 10.9% of casualties. A count of tornadoes is therefore a poor measure of risk.</p>
+        <p>One caution: about 12 points of the EF0 damage share come from a single Missouri 2025 record of $1.6 billion that looks anomalous (see Figure 4). Without it, EF0 falls to 1.7% of damage and EF3+ rises to 64.5%, so the conclusion gets stronger, not weaker.</p>
+      </div>
+      <div class="notes">
+        <div class="note">
+          <h4>How to read it</h4>
+          <ul>
+            <li><strong>Position</strong> on the shared percentage axis lets you compare the three measures directly.</li>
+            <li><strong>Color</strong> separates the measures: grey for tornadoes (the baseline), orange for damage, dark brown for casualties.</li>
+            <li>EFU (unrated) stays visible instead of being dropped silently.</li>
+          </ul>
+        </div>
+        <div class="note how">
+          <h4>How to use it</h4>
+          <p>This figure is static. Hover over a bar to see the exact share for that rating and measure.</p>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ COST ============ -->
+<section class="block" id="cost">
+  <div class="wrap">
+    <p class="eyebrow">Part 3 · Cost</p>
+    <h2>Which events drive the cost?</h2>
+    <p class="transition">Severity concentrates damage in a few events. These two interactive figures let you find those events yourself, then test whether dollars are a good stand-in for human harm.</p>
+
+    <figure class="fig" id="v4">
+      <div class="fig-head">
+        <div class="tag-row"><span class="fig-no">Figure 4</span><span class="tag interactive">Interactive</span></div>
+        <h3>Damage footprint of every tornado</h3>
+        <p>Each circle is one tornado at its starting point. Larger circles caused more damage, and color gives the EF rating.</p>
+      </div>
+      <div class="card"><div class="chart" data-src="figures/v4.json" data-label="Interactive map of tornado start points sized by damage and colored by EF rating, with a year bar chart used as a filter"></div></div>
+      <p class="card-hint">The chart is wider than your screen. Scroll sideways inside the box to see all of it.</p>
+      <div class="takeaway">
+        <h4>Takeaway</h4>
+        <p>A handful of large circles carry most of the cost. The 15 costliest events make up 58.5% of all damage, and 13 of them are EF3 or stronger, led by a Texas EF3 in October 2019 ($1.55B) and a Tennessee EF3 in March 2020 ($1.09B). The exception is the $1.6B Missouri EF0 from 2025, which looks like a data-entry error and is flagged in our limitations. The many small dots add little.</p>
+      </div>
+      <div class="notes">
+        <div class="note how">
+          <h4>How to use it</h4>
+          <ol>
+            <li><strong>Filter by years:</strong> drag across the bars under the map. The map shows only the selected years. Click once outside the selection to clear it.</li>
+            <li><strong>Filter by strength:</strong> click an EF rating in the legend to isolate it. Hold <kbd>Shift</kbd> to add more ratings, and double-click the legend to reset.</li>
+            <li><strong>Read the details:</strong> hover over a circle for its state, date, EF rating, damage and casualties.</li>
+          </ol>
+        </div>
+        <div class="note">
+          <h4>How to read it</h4>
+          <ul>
+            <li><strong>Circle area</strong> is proportional to damage ($M) on a square-root scale.</li>
+            <li><strong>Color</strong> is the EF rating, light yellow for weak to dark brown for violent. Grey means unrated. The same ramp is used in Figures 3 and 5.</li>
+            <li>The bars below show tornadoes per year and act as the year filter.</li>
+          </ul>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="fig" id="v5">
+      <div class="fig-head">
+        <div class="tag-row"><span class="fig-no">Figure 5</span><span class="tag interactive">Interactive</span></div>
+        <h3>Does damage measure human harm?</h3>
+        <p>Figure 4 shows dollars. This scatter plot compares dollars with casualties for the 7,803 tornadoes that recorded any damage.</p>
+      </div>
+      <div class="card"><div class="chart" data-src="figures/v5.json" data-label="Interactive scatter plot of damage versus casualties for each tornado, colored by EF rating and sized by path width"></div></div>
+      <p class="card-hint">The chart is wider than your screen. Scroll sideways inside the box to see all of it.</p>
+      <div class="takeaway">
+        <h4>Takeaway</h4>
+        <p>Damage and casualties are only moderately related (Spearman correlation 0.34). Some very costly tornadoes hurt no one, such as the Texas EF3 of October 2019 ($1.55B, no casualties). Some of the most harmful cost far less, such as a Texas EF4 in December 2015 with 478 casualties and $26M in damage. Dollar damage alone does not capture human impact, and 92% of tornadoes with damage caused no casualties at all.</p>
+      </div>
+      <div class="notes">
+        <div class="note how">
+          <h4>How to use it</h4>
+          <ol>
+            <li><strong>Zoom:</strong> scroll with the mouse wheel or trackpad over the plot.</li>
+            <li><strong>Pan:</strong> click and drag. Double-click the plot to reset the view.</li>
+            <li><strong>Filter by strength:</strong> click an EF rating in the legend to isolate it. Hold <kbd>Shift</kbd> to select several, and double-click the legend to reset.</li>
+            <li><strong>Read the details:</strong> hover over a point for its state, date, rating, damage, casualties and path length.</li>
+          </ol>
+        </div>
+        <div class="note">
+          <h4>How to read it</h4>
+          <ul>
+            <li><strong>Position</strong> encodes the two measures. Both axes use a symlog scale so small and extreme values fit on one plot.</li>
+            <li><strong>Color</strong> is the EF rating, and <strong>size</strong> is path width in yards.</li>
+            <li>Points on the bottom edge had zero casualties. Tornadoes with no recorded damage are not shown.</li>
+          </ul>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ OUTLOOK ============ -->
+<section class="block" id="outlook">
+  <div class="wrap">
+    <p class="eyebrow">Part 4 · Looking ahead</p>
+    <h2>What to expect in 2026</h2>
+    <p class="transition">Eleven years of history point to a range, not a single number. The last figure turns what we learned into a forecast and shows how uncertain it is.</p>
+
+    <figure class="fig" id="v6">
+      <div class="fig-head">
+        <div class="tag-row"><span class="fig-no">Figure 6</span><span class="tag interactive">Interactive</span></div>
+        <h3>The 2026 outlook</h3>
+        <p>Left: tornadoes per year with a fitted trend and the 2026 forecast. Right: total damage per year and the simulated 2026 median.</p>
+      </div>
+      <div class="card"><div class="chart" data-src="figures/v6.json" data-label="Two bar charts of observed yearly tornado counts and damage with a 2026 forecast and a selectable prediction interval"></div></div>
+      <p class="card-hint">The chart is wider than your screen. Scroll sideways inside the box to see all of it.</p>
+      <div class="takeaway">
+        <h4>Takeaway</h4>
+        <p>Expect about 1,781 tornadoes in 2026, roughly 43 of them EF3 or stronger. The 80% interval runs from 1,359 to 2,204, and the 95% interval from 1,090 to 2,472. The upward trend (+47 per year) is not statistically significant (p = 0.085), so treat it as a planning range.</p>
+        <p>Damage is even less certain. The simulated 2026 median is about $1.15 billion, with an 80% interval of $0.53B to $2.74B and a 95% interval of $0.37B to $3.89B. Observed yearly totals have ranged from $0.18B to $3.10B, because a few severe events decide the total.</p>
+      </div>
+      <div class="notes">
+        <div class="note how">
+          <h4>How to use it</h4>
+          <ol>
+            <li><strong>Switch the interval:</strong> use the <em>Prediction interval</em> dropdown below the charts to choose 95% or 80%. The black range bars on both charts update together.</li>
+            <li><strong>Read the details:</strong> hover over any bar or range bar for exact values.</li>
+          </ol>
+        </div>
+        <div class="note">
+          <h4>How to read it</h4>
+          <ul>
+            <li><strong>Color:</strong> orange bars are observed years, the translucent dark-brown bar is the 2026 forecast.</li>
+            <li>The dashed line is the fitted linear trend of yearly counts.</li>
+            <li>The black vertical bar is the prediction interval for 2026.</li>
+          </ul>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ CONCLUSION ============ -->
+<section class="block" id="conclusion">
+  <div class="wrap">
+    <p class="eyebrow">Conclusion</p>
+    <h2>What we learned</h2>
+    <p class="transition">Read together, the six figures move from a national overview to individual events and then forward in time. Three conclusions follow.</p>
+    <ol class="findings">
+      <li>
+        <strong>Place and season tell planners where and when to look.</strong>
+        Tornado activity concentrates in the southern and central Plains and the Southeast, and April to June holds half of all tornadoes (Figures 1 and 2). Preparedness campaigns, staffing and drills should peak before spring.
+      </li>
+      <li>
+        <strong>Severity, not frequency, drives cost and harm.</strong>
+        EF3+ tornadoes are 2.4% of events but 61% of damage and 67% of casualties, and 13 of the 15 costliest events were EF3 or stronger (Figures 3 and 4). Mitigation money and warning systems should be weighed toward the chance of a rare violent tornado, not toward the total count.
+      </li>
+      <li>
+        <strong>Dollars and people tell different stories, and forecasts are wide.</strong>
+        Damage and casualties are only moderately correlated (0.34), so agencies should track both (Figure 5). With only eleven years, the 2026 projection spans roughly 1,100 to 2,500 tornadoes and well over a billion dollars of uncertainty in damage (Figure 6), so plans should use ranges.
+      </li>
+    </ol>
+
+    <div class="two-col" style="margin-top:32px">
+      <div>
+        <h3>Limitations</h3>
+        <ul>
+          <li>Damage is not adjusted for inflation, so later years look costlier than they are in real terms.</li>
+          <li>Damage is logged per county segment, so long-track tornadoes can be split across rows.</li>
+          <li>There is no population or exposure data, so we cannot separate hazard from the number of people in the path.</li>
+          <li>A $1.6B Missouri 2025 EF0 record looks like a data-entry artifact. It affects the 2025 total and the damage simulation, which resamples from all observed events.</li>
+          <li>Eleven years is a short record, and the count trend is not statistically significant.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Future work</h3>
+        <ul>
+          <li>Adjust damage for inflation and rerun the severity and cost figures.</li>
+          <li>Join Census population and housing data to measure exposure, so risk can be compared per person.</li>
+          <li>Merge county segments into full tornado tracks and draw the paths using the start and end coordinates we already hold.</li>
+          <li>Run a sensitivity check without the Missouri record, and extend the series before 2015 for a firmer trend.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFERENCES ============ -->
+<section class="block" id="references">
+  <div class="wrap">
+    <p class="eyebrow">References</p>
+    <h2>Sources and tools</h2>
+    <ul class="refs">
+      <li>
+        <a href="https://www.ncei.noaa.gov/stormevents/">NOAA National Centers for Environmental Information. Storm Events Database.</a>
+        <small>Source of all tornado records, damage, injuries and deaths.</small>
+      </li>
+      <li>
+        <a href="https://www.weather.gov/oun/efscale">National Weather Service. The Enhanced Fujita Scale (EF Scale).</a>
+        <small>Definition of the EF0 to EF5 ratings used throughout.</small>
+      </li>
+      <li>
+        <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">U.S. Census Bureau. TIGER/Line Shapefiles.</a>
+        <small>County and state boundaries for Figures 1, 4 and the density calculation.</small>
+      </li>
+      <li>
+        <a href="https://doi.org/10.21105/joss.01057">VanderPlas, J., et al. (2018). Altair: Interactive Statistical Visualizations for Python. Journal of Open Source Software, 3(32), 1057.</a>
+        <small>The library used to build all six figures.</small>
+      </li>
+      <li>
+        <a href="https://idl.cs.washington.edu/papers/vega-lite/">Satyanarayan, A., Moritz, D., Wongsuphasawat, K., and Heer, J. (2017). Vega-Lite: A Grammar of Interactive Graphics. IEEE Transactions on Visualization and Computer Graphics.</a>
+        <small>The grammar behind Altair's selections, filters and scales.</small>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>DS4200 Information Presentation and Data Visualization · Group 20</span>
+    <span>Data: NOAA NCEI Storm Events and U.S. Census TIGER/Line. Figures built with Altair.</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/vega@5.30.0/build/vega.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5.20.1/build/vega-lite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6.26.0/build/vega-embed.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
