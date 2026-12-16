@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axis": {"grid": false, "labelFontSize": 11, "titleFontSize": 12}, "legend": {"labelFontSize": 11, "titleFontSize": 12}, "title": {"anchor": "start", "color": "#081d58", "font": "Helvetica", "fontSize": 16}}, "vconcat": [{"layer": [{"mark": {"type": "bar", "width": 48}, "encoding": {"color": {"field": "ef", "legend": null, "scale": {"domain": ["EFU", "EF0", "EF1", "EF2", "EF3", "EF4", "EF5"], "range": ["#9e9e9e", "#edf8b1", "#c7e9b4", "#7fcdbb", "#41b6c4", "#1d91c0", "#081d58"]}, "type": "nominal"}, "tooltip": [{"field": "ef", "title": "EF Rating", "type": "nominal"}, {"field": "Tornadoes", "format": ",", "title": "Total Tornadoes", "type": "quantitative"}, {"field": "Tornado_Share", "format": ".1%", "title": "Share of Events", "type": "quantitative"}], "x": {"axis": {"labels": false, "ticks": false}, "field": "ef", "sort": ["EFU", "EF0", "EF1", "EF2", "EF3", "EF4", "EF5"], "title": null, "type": "nominal"}, "y": {"field": "Tornadoes", "scale": {"domain": [0, 7500]}, "title": "Tornado Count (2015\u20132025)", "type": "quantitative"}}, "title": {"text": "Frequency vs. Impact by Enhanced Fujita (EF) Rating (2015\u20132025)", "subtitle": "Top: Event Frequency (78.6% are EF0\u2013EF1) | Bottom: Share of Financial Damage ($B) & Casualties (60.9% of damage is EF3+)"}}, {"mark": {"type": "text", "color": "#081d58", "dy": -6, "fontSize": 10.5}, "encoding": {"text": {"field": "Tornadoes", "format": ",", "type": "quantitative"}, "x": {"field": "ef", "sort": ["EFU", "EF0", "EF1", "EF2", "EF3", "EF4", "EF5"], "type": "nominal"}, "y": {"field": "Tornadoes", "type": "quantitative"}}}], "data": {"name": "data-d11d240e165592b48b5124f27dff1411"}, "height": 180, "width": 760}, {"data": {"name": "data-a3fd1ff66d1257d88d1b3579ad8d1802"}, "mark": {"type": "bar", "size": 26}, "encoding": {"color": {"field": "ef", "legend": {"title": "EF Rating (EFU = Grey)"}, "scale": {"domain": ["EFU", "EF0", "EF1", "EF2", "EF3", "EF4", "EF5"], "range": ["#9e9e9e", "#edf8b1", "#c7e9b4", "#7fcdbb", "#41b6c4", "#1d91c0", "#081d58"]}, "sort": ["EFU", "EF0", "EF1", "EF2", "EF3", "EF4", "EF5"], "type": "nominal"}, "column": {"field": "Impact_Label", "sort": ["Financial Damage Share ($B)", "Casualty Share (Injuries + Deaths)"], "title": null, "type": "nominal"}, "tooltip": [{"field": "ef", "title": "EF Rating", "type": "nominal"}, {"field": "Impact_Label", "title": "Metric", "type": "nominal"}, {"field": "Share", "format": ".1%", "title": "Share of Total", "type": "quantitative"}, {"field": "Damage_B", "format": "$.2f", "title": "Total Damage ($B)", "type": "quantitative"}, {"field": "Casualties", "format": ",", "title": "Total Casualties", "type": "quantitative"}], "x": {"axis": {"labelAngle": 0}, "field": "ef", "sort": ["EFU", "EF0", "EF1", "EF2", "EF3", "EF4", "EF5"], "title": "EF Rating", "type": "nominal"}, "y": {"axis": {"format": "%"}, "field": "Share", "scale": {"domain": [0, 0.6]}, "title": "Share of 2015\u20132025 Total", "type": "quantitative"}}, "height": 200, "width": 350}], "spacing": 12, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-d11d240e165592b48b5124f27dff1411": [{"ef": "EFU", "Tornadoes": 1628, "Damage_B": 0.0003104, "Casualties": 0, "Tornado_Share": 0.09884638737097753, "Damage_Share": 2.314422072028309e-05, "Casualty_Share": 0.0}, {"ef": "EF0", "Tornadoes": 6775, "Damage_B": 1.77143749, "Casualties": 150, "Tornado_Share": 0.41135397692774744, "Damage_Share": 0.1320829260977586, "Casualty_Share": 0.021739130434782608}, {"ef": "EF1", "Tornadoes": 6184, "Damage_B": 1.09552265, "Casualties": 599, "Tornado_Share": 0.3754705525197328, "Damage_Share": 0.08168498072058453, "Casualty_Share": 0.08681159420289855}, {"ef": "EF2", "Tornadoes": 1489, "Damage_B": 2.37945573, "Casualties": 1521, "Tornado_Share": 0.09040680024286582, "Damage_Share": 0.1774183267050977, "Casualty_Share": 0.22043478260869565}, {"ef": "EF3", "Tornadoes": 341, "Damage_B": 6.9602662, "Casualties": 2583, "Tornado_Share": 0.020704310868245295, "Damage_Share": 0.5189753131595556, "Casualty_Share": 0.37434782608695655}, {"ef": "EF4", "Tornadoes": 52, "Damage_B": 1.204563, "Casualties": 2047, "Tornado_Share": 0.00315725561627201, "Damage_Share": 0.08981530909628338, "Casualty_Share": 0.2966666666666667}, {"ef": "EF5", "Tornadoes": 1, "Damage_B": 0.0, "Casualties": 0, "Tornado_Share": 6.071645415907711e-05, "Damage_Share": 0.0, "Casualty_Share": 0.0}], "data-a3fd1ff66d1257d88d1b3579ad8d1802": [{"ef": "EFU", "Damage_B": 0.0003104, "Casualties": 0, "Impact_Type": "Damage_Share", "Share": 2.314422072028309e-05, "Impact_Label": "Financial Damage Share ($B)"}, {"ef": "EF0", "Damage_B": 1.77143749, "Casualties": 150, "Impact_Type": "Damage_Share", "Share": 0.1320829260977586, "Impact_Label": "Financial Damage Share ($B)"}, {"ef": "EF1", "Damage_B": 1.09552265, "Casualties": 599, "Impact_Type": "Damage_Share", "Share": 0.08168498072058453, "Impact_Label": "Financial Damage Share ($B)"}, {"ef": "EF2", "Damage_B": 2.37945573, "Casualties": 1521, "Impact_Type": "Damage_Share", "Share": 0.1774183267050977, "Impact_Label": "Financial Damage Share ($B)"}, {"ef": "EF3", "Damage_B": 6.9602662, "Casualties": 2583, "Impact_Type": "Damage_Share", "Share": 0.5189753131595556, "Impact_Label": "Financial Damage Share ($B)"}, {"ef": "EF4", "Damage_B": 1.204563, "Casualties": 2047, "Impact_Type": "Damage_Share", "Share": 0.08981530909628338, "Impact_Label": "Financial Damage Share ($B)"}, {"ef": "EF5", "Damage_B": 0.0, "Casualties": 0, "Impact_Type": "Damage_Share", "Share": 0.0, "Impact_Label": "Financial Damage Share ($B)"}, {"ef": "EFU", "Damage_B": 0.0003104, "Casualties": 0, "Impact_Type": "Casualty_Share", "Share": 0.0, "Impact_Label": "Casualty Share (Injuries + Deaths)"}, {"ef": "EF0", "Damage_B": 1.77143749, "Casualties": 150, "Impact_Type": "Casualty_Share", "Share": 0.021739130434782608, "Impact_Label": "Casualty Share (Injuries + Deaths)"}, {"ef": "EF1", "Damage_B": 1.09552265, "Casualties": 599, "Impact_Type": "Casualty_Share", "Share": 0.08681159420289855, "Impact_Label": "Casualty Share (Injuries + Deaths)"}, {"ef": "EF2", "Damage_B": 2.37945573, "Casualties": 1521, "Impact_Type": "Casualty_Share", "Share": 0.22043478260869565, "Impact_Label": "Casualty Share (Injuries + Deaths)"}, {"ef": "EF3", "Damage_B": 6.9602662, "Casualties": 2583, "Impact_Type": "Casualty_Share", "Share": 0.37434782608695655, "Impact_Label": "Casualty Share (Injuries + Deaths)"}, {"ef": "EF4", "Damage_B": 1.204563, "Casualties": 2047, "Impact_Type": "Casualty_Share", "Share": 0.2966666666666667, "Impact_Label": "Casualty Share (Injuries + Deaths)"}, {"ef": "EF5", "Damage_B": 0.0, "Casualties": 0, "Impact_Type": "Casualty_Share", "Share": 0.0, "Impact_Label": "Casualty Share (Injuries + Deaths)"}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>
