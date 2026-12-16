@@ -1,0 +1,73 @@
+:root {
+  --bg: #eff6ff;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #1d91c0;
+  --navy: #081d58;
+  --border: #bfdbfe;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+.container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+.hero {
+  background: linear-gradient(135deg, #081d58 0%, #1d91c0 100%);
+  color: #ffffff;
+  padding: 44px 0 36px;
+}
+.kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; opacity: 0.9; margin: 0 0 8px; }
+.hero h1 { margin: 0 0 12px; font-size: 2rem; line-height: 1.25; }
+.toc { display: flex; flex-wrap: wrap; gap: 10px; }
+.toc a {
+  color: #ffffff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+.toc a:hover { background: rgba(255, 255, 255, 0.28); }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin: 24px 0;
+  box-shadow: 0 2px 8px rgba(8, 29, 88, 0.05);
+}
+.card h2 { margin-top: 0; color: var(--navy); font-size: 1.4rem; }
+.card h3 { color: var(--navy); font-size: 1.1rem; margin: 20px 0 8px; }
+.q-list, .conc-list { padding-left: 20px; }
+.q-list li, .conc-list li { margin-bottom: 10px; }
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.stat-box {
+  background: #eff6ff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.stat-box strong { display: block; color: var(--navy); font-size: 1.15rem; }
+.stat-box span { font-size: 0.85rem; color: var(--muted); }
+.limits-inline {
+  background: #eff6ff;
+  border-left: 4px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 6px;
+}
+.vis-frame { width: 100%; height: 520px; margin-top: 14px; }
+.vis-frame.tall { height: 550px; }
+.vis-frame.xtall { height: 650px; }
+.vis-frame iframe { width: 100%; height: 100%; border: none; }
+.footer { text-align: center; color: var(--muted); padding: 28px 0 40px; font-size: 0.9rem; }
